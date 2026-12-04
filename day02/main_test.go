@@ -5,9 +5,9 @@ import (
 	"testing"
 )
 
-const example = `roygbv`
-const expected1 = 11
-const expected2 = 0
+const example = `rybryb`
+const expected1 = 16
+const expected2 = 32
 
 func TestPart1(t *testing.T) {
 	prog := strings.TrimSpace(example)
@@ -19,6 +19,6 @@ func TestPart1(t *testing.T) {
 func TestPart2(t *testing.T) {
 	prog := strings.TrimSpace(example)
 	if got := part2(prog); got != expected2 {
-		t.Errorf("part1 = %d, want %d", got, expected2)
+		t.Errorf("part2 = %d, want %d", got, expected2)
 	}
 }
