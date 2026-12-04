@@ -26,11 +26,19 @@ const example = `57
 43
 43
 76`
-const expected = 186276
+const expected1 = 186276
+const expected2 = 193050
 
 func TestPart1(t *testing.T) {
 	lines := strings.Split(strings.TrimSpace(example), "\n")
-	if got := part1(lines); got != expected {
-		t.Errorf("part1 = %d, want %d", got, expected)
+	if got := part1(buildCountMap(lines)); got != expected1 {
+		t.Errorf("part1 = %d, want %d", got, expected1)
+	}
+}
+
+func TestPart2(t *testing.T) {
+	lines := strings.Split(strings.TrimSpace(example), "\n")
+	if got := part2(buildCountMap(lines)); got != expected2 {
+		t.Errorf("part1 = %d, want %d", got, expected2)
 	}
 }
