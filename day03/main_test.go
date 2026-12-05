@@ -11,7 +11,7 @@ const example = `#.#.#
 .....
 #.#.#`
 const expected1 = 5
-const expected2 = 0
+const expected2 = 6
 
 func TestPart1(t *testing.T) {
 	prog := strings.Split(strings.TrimSpace(example), "\n")

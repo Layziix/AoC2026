@@ -54,5 +54,23 @@ func part1(forestMap []string) int {
 }
 
 func part2(forestMap []string) int {
-	return 0
+	var forestCount int
+
+	bound := min(len(forestMap), len(forestMap[0]))
+	for step := 1; step < bound; step++ {
+		for x, line := range forestMap {
+			for y := range line {
+				if x+step >= bound || y+step >= bound {
+					break
+				}
+				for delta := range step {
+					if forestMap[x][y+delta] == '#' && forestMap[x+delta][y+step] == '#' && forestMap[x+step-delta][y] == '#' && forestMap[x+step][y+step-delta] == '#' {
+						forestCount++
+					}
+				}
+			}
+		}
+	}
+
+	return forestCount
 }
