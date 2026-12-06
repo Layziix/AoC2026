@@ -33,23 +33,25 @@ func parseInput(buttons []string) []func(int) int {
 			}
 			availableButtons = append(availableButtons, toOctal)
 		default:
-			if strings.ContainsRune(button, '*') {
+			switch {
+			case strings.ContainsRune(button, '*'):
 				digit := int(button[2] - '0')
 				availableButtons = append(availableButtons, func(s int) int { return s * digit })
-			} else if strings.ContainsRune(button, '/') {
+			case strings.ContainsRune(button, '/'):
 				digit := int(button[2] - '0')
 				if digit != 0 {
 					availableButtons = append(availableButtons, func(s int) int { return s / digit })
 				}
-			} else if strings.ContainsRune(button, '-') {
+			case strings.ContainsRune(button, '-'):
 				from, to := string(button[1]), string(button[4])
 				availableButtons = append(availableButtons, func(s int) int {
 					n, _ := strconv.Atoi(strings.ReplaceAll(strconv.Itoa(s), from, to))
 					return n
 				})
-			} else {
+			default:
 				digit := int(button[1] - '0')
 				availableButtons = append(availableButtons, func(s int) int { return s*10 + digit })
+
 			}
 		}
 	}
@@ -57,14 +59,22 @@ func parseInput(buttons []string) []func(int) int {
 	return availableButtons
 }
 
+func addReachedNumbers(reachedNumbers map[int]bool) int {
+	var total int
+	for k := range reachedNumbers {
+		total += k
+	}
+	return total
+}
+
 func part1(buttons []string) int {
 	availableButtons := parseInput(buttons)
-	reachedNumbers := map[int]int{}
+	reachedNumbers := map[int]bool{}
 
 	var aux func(int, []func(int) int, int)
 	aux = func(counter int, functions []func(int) int, score int) {
 		if counter == 0 {
-			reachedNumbers[score] = 1
+			reachedNumbers[score] = true
 		} else {
 			for _, f := range functions {
 				aux(counter-1, functions, f(score))
@@ -73,13 +83,24 @@ func part1(buttons []string) int {
 	}
 	aux(3, availableButtons, 0)
 
-	var total int
-	for k := range reachedNumbers {
-		total += k
-	}
-	return total
+	return addReachedNumbers(reachedNumbers)
 }
 
 func part2(buttons []string) int {
-	return 0
+	availableButtons := parseInput(buttons)
+	reachedNumbers := map[int]bool{}
+
+	var aux func([]func(int) int, int)
+	aux = func(functions []func(int) int, score int) {
+		for _, f := range functions {
+			newScore := f(score)
+			if !reachedNumbers[newScore] && newScore < 10_000 {
+				reachedNumbers[newScore] = true
+				aux(functions, newScore)
+			}
+		}
+	}
+	aux(availableButtons, 0)
+
+	return addReachedNumbers(reachedNumbers)
 }

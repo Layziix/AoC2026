@@ -7,7 +7,7 @@ import (
 
 const example = `[9] [*9] [/2] [1->9] [oct] [bksp]`
 const expected1 = 4268
-const expected2 = 0
+const expected2 = 35332647
 
 func TestPart1(t *testing.T) {
 	buttons := strings.Split(strings.TrimSpace(example), " ")
@@ -17,7 +17,7 @@ func TestPart1(t *testing.T) {
 }
 
 func TestPart2(t *testing.T) {
-	buttons := strings.Split(strings.TrimSpace(example), "\n")
+	buttons := strings.Split(strings.TrimSpace(example), " ")
 	if got := part2(buttons); got != expected2 {
 		t.Errorf("part2 = %d, want %d", got, expected2)
 	}
