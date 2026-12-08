@@ -10,7 +10,7 @@ Password start: 60
 Password length: 8`
 
 const expected1 = "dceacbed"
-const expected2 = ""
+const expected2 = "edebcaac"
 
 func TestPart1(t *testing.T) {
 	lines := strings.Split(strings.TrimSpace(example), "\n")
